@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High-Concurrency Ticket Booking & Seat Locking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SeatLock — High-Concurrency Ticket Booking</h1>
+      <p class="subtitle">Atomic MongoDB seat locking, TTL expiry, and race-condition simulation</p>
+    </header>
+
+    <section class="card top-grid">
+      <div>
+        <h2>1. Create New Event</h2>
+        <form id="createEventForm" class="stack">
+          <input type="text" id="eventTitle" placeholder="Event Title (e.g., Tech Fest Live)" required />
+          <div class="row">
+            <input type="datetime-local" id="eventDate" required />
+            <input type="number" id="ticketPrice" placeholder="Price (₹)" min="0" required />
+          </div>
+          <button type="submit" class="btn primary">Create Event</button>
+        </form>
+      </div>
+
+      <div>
+        <h2>2. Select Event & User Session</h2>
+        <div class="stack">
+          <select id="eventSelect">
+            <option value="">-- Select an Event --</option>
+          </select>
+          <div class="row">
+            <input type="text" id="userIdInput" value="user_1" placeholder="User ID (e.g., user_1)" />
+            <input type="text" id="customerNameInput" placeholder="Customer Name (optional)" />
+          </div>
+          <button type="button" id="refreshBtn" class="btn secondary">Refresh Seats</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="seatSection">
+      <div class="seat-header">
+        <div>
+          <h2 id="selectedEventTitle">3. Seat Map</h2>
+          <p id="selectedEventMeta" class="muted">Select or create an event to load seats.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot available"></i> Available</span>
+          <span><i class="dot locked"></i> Locked</span>
+          <span><i class="dot booked"></i> Booked</span>
+        </div>
+      </div>
+
+      <div id="seatGrid" class="seat-grid"></div>
+
+      <div class="action-bar">
+        <div>
+          <strong>Selected Seat:</strong> <span id="activeSeatLabel">None</span>
+          <span id="lockTimerBadge" class="badge hidden"></span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="lockSeatBtn" class="btn warning" disabled>Lock Seat (5m)</button>
+          <button type="button" id="bookSeatBtn" class="btn success" disabled>Confirm Booking</button>
+          <button type="button" id="raceTestBtn" class="btn danger" disabled>Simulate 6-User Race</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bottom-grid">
+      <div>
+        <h2>Concurrency & Action Log</h2>
+        <div id="activityLog" class="log-box"></div>
+      </div>
+      <div>
+        <h2>Confirmed Bookings</h2>
+        <div id="bookingsList" class="bookings-box"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
